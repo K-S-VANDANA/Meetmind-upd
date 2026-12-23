@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" fill="none">
+  <defs>
+    <linearGradient id="blueBody" x1="18" y1="52" x2="94" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#46D9FF"/><stop offset=".34" stop-color="#168AF5"/><stop offset=".72" stop-color="#1455DA"/><stop offset="1" stop-color="#123DAF"/>
+    </linearGradient>
+    <linearGradient id="purpleBody" x1="78" y1="48" x2="143" y2="122" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D16CFF"/><stop offset=".37" stop-color="#8A36F3"/><stop offset=".74" stop-color="#6630D7"/><stop offset="1" stop-color="#4520A8"/>
+    </linearGradient>
+    <radialGradient id="blueSphere" cx="0" cy="0" r="1" gradientTransform="matrix(30 33 -31 28 43 27)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#65E7FF"/><stop offset=".43" stop-color="#188DF6"/><stop offset="1" stop-color="#1450C8"/>
+    </radialGradient>
+    <radialGradient id="purpleSphere" cx="0" cy="0" r="1" gradientTransform="matrix(28 33 -30 26 108 27)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F09BFF"/><stop offset=".42" stop-color="#AB38F4"/><stop offset="1" stop-color="#671BCC"/>
+    </radialGradient>
+    <linearGradient id="orbit" x1="10" y1="72" x2="164" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#59E7FF"/><stop offset=".48" stop-color="#57A8FF"/><stop offset=".78" stop-color="#C05BFF"/><stop offset="1" stop-color="#F1A3FF"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="25" y1="52" x2="125" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BFF7FF" stop-opacity=".8"/><stop offset="1" stop-color="#FFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="165%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".32"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-45%" y="-45%" width="190%" height="190%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <!-- soft 3D people spheres -->
+  <circle cx="43" cy="31" r="22" fill="url(#blueSphere)" stroke="#9CEEFF" stroke-opacity=".62" stroke-width="1.4" filter="url(#shadow)"/>
+  <circle cx="108" cy="31" r="22" fill="url(#purpleSphere)" stroke="#F1B7FF" stroke-opacity=".6" stroke-width="1.4" filter="url(#shadow)"/>
+  <ellipse cx="35" cy="19" rx="10" ry="5" transform="rotate(-32 35 19)" fill="#fff" fill-opacity=".26"/>
+  <ellipse cx="100" cy="19" rx="9" ry="5" transform="rotate(-32 100 19)" fill="#fff" fill-opacity=".24"/>
+  <!-- dimensional interlocking M forms -->
+  <path d="M18 111V76c0-13 14-19 24-11l20 17 17-17c10-9 25-2 25 11v35c0 10-13 15-20 7L62 96 39 118c-8 7-21 2-21-7Z" fill="url(#blueBody)" stroke="#A0F1FF" stroke-opacity=".62" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M69 111V76c0-13 14-19 24-11l19 17 18-17c10-9 25-2 25 11v35c0 10-13 15-20 7l-22-22-23 22c-8 7-21 2-21-7Z" fill="url(#purpleBody)" stroke="#E8A4FF" stroke-opacity=".68" stroke-width="1.5" filter="url(#shadow)"/>
+  <path d="M27 79c4-9 12-11 18-6l18 15 18-16c5-4 10-4 14-1" stroke="url(#shine)" stroke-width="3" stroke-linecap="round"/>
+  <!-- orbital ring wraps in front and behind the mark -->
+  <ellipse cx="91" cy="81" rx="78" ry="25" transform="rotate(-15 91 81)" stroke="#E8A2FF" stroke-opacity=".55" stroke-width="6" filter="url(#glow)"/>
+  <path d="M15 99c-5-8-2-16 9-23 31-20 102-35 137-28 13 3 17 9 11 16" stroke="url(#orbit)" stroke-width="3.6" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M17 100c-5-8-2-16 9-23 31-20 102-35 137-28 13 3 17 9 11 16" stroke="#E9FEFF" stroke-opacity=".72" stroke-width="1" stroke-linecap="round"/>
+  <!-- microphone cutout and stand, kept bright for dark sidebar contrast -->
+  <rect x="74" y="77" width="14" height="25" rx="7" fill="#F7FCFF"/>
+  <path d="M67 91v4a14 14 0 0 0 28 0v-4M81 109v6m-8 0h16" stroke="#F7FCFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

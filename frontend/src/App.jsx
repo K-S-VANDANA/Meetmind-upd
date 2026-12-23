@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   Copy,
   Download,
-  AudioLines,
   Check,
   CircleHelp,
   Clock3,
@@ -25,6 +24,7 @@ import {
   Settings,
   UsersRound,
 } from 'lucide-react'
+import MeetingHero from './MeetingHero'
 
 const API_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
 const TOKEN_KEY = 'meetmind.token'
@@ -116,11 +116,12 @@ export default function App() {
   return (
     <main className="auth-layout min-h-screen">
       <section className="intro-panel">
-        <div className="brand"><span className="brand-mark"><AudioLines size={21} /></span><span>meetmind</span></div>
+        <Brand />
         <div className="intro-copy">
           <div className="eyebrow"><Sparkles size={14} /> MEETINGS, MADE CLEAR</div>
           <h1>Be present.<br /><span>We’ll take notes.</span></h1>
           <p>Turn the conversations that move work forward into clear notes, decisions, and next steps.</p>
+          <MeetingHero compact />
           <div className="feature-stack">
             <Feature icon={Mic2} title="Your conversations, captured" text="A home for the meetings that matter." />
             <Feature icon={Sparkles} title="Clarity after every call" text="Find the signal in the discussion." />
@@ -131,7 +132,7 @@ export default function App() {
       </section>
 
       <section className="form-panel">
-        <div className="mobile-brand brand"><span className="brand-mark"><AudioLines size={21} /></span><span>meetmind</span></div>
+        <Brand className="mobile-brand" />
         <div className="auth-card">
           <div className="auth-heading">
             <span className="form-kicker">YOUR MEETING SPACE</span>
@@ -166,8 +167,12 @@ function Feature({ icon: Icon, title, text }) {
   return <div className="feature-row"><span className="feature-icon"><Icon size={17} /></span><div><strong>{title}</strong><span>{text}</span></div></div>
 }
 
+function Brand({ className = '' }) {
+  return <div className={`brand ${className}`.trim()} aria-label="MeetMind"><img className="brand-symbol" src="/assets/meetmind-symbol.svg" alt="" /><span className="brand-wordmark"><span className="brand-meet">Meet</span><span className="brand-mind">Mind</span></span></div>
+}
+
 function LoadingScreen() {
-  return <main className="loading-screen"><span className="brand-mark"><AudioLines size={21} /></span><p>Opening your workspace…</p></main>
+  return <main className="loading-screen"><Brand /><p>Opening your workspace…</p></main>
 }
 
 function Workspace({ user, token, onUserUpdate, onLogout }) {
@@ -408,11 +413,18 @@ function Workspace({ user, token, onUserUpdate, onLogout }) {
   return (
     <main className="workspace-page min-h-screen">
       <header className="workspace-header">
-        <div className="brand"><span className="brand-mark"><AudioLines size={21} /></span><span>meetmind</span></div>
+        <Brand />
         <div className="header-actions"><span className="user-chip"><span className="avatar">{firstName.charAt(0).toUpperCase()}</span><span>{user.fullName}</span></span><button className="settings-button" onClick={() => setShowSettings(true)}><Settings size={15} /><span>Settings</span></button><button className="logout-button" onClick={onLogout}><LogOut size={16} /><span>Sign out</span></button></div>
       </header>
       <section className="workspace-content">
-        <div className="welcome-row"><div><div className="eyebrow"><Sparkles size={14} /> YOUR WORKSPACE</div><h1>Good to have you here, {firstName}.</h1><p>Your meeting space is ready. Upload a recording to add your first meeting.</p></div><div className="today-pill"><Clock3 size={15} /> Your notes, all in one place</div></div>
+        <section className="dashboard-hero">
+          <div className="dashboard-hero-copy"><div className="eyebrow"><Sparkles size={14} /> YOUR WORKSPACE</div><h1>Good to have you here, {firstName}.</h1><p>Stay in the conversation. Let MeetMind shape the important moments into clear next steps.</p>
+            <div className="hero-actions"><button type="button" className="hero-primary-action" onClick={() => inputRef.current?.click()}><Upload size={16} /> Upload a recording <ArrowRight size={15} /></button><button type="button" className={`hero-secondary-action${isRecording ? ' recording' : ''}`} onClick={isRecording ? stopLiveRecording : startLiveRecording} disabled={uploading || Boolean(selectedFile)}><Mic2 size={16} />{isRecording ? 'Stop recording' : 'Record live'}</button></div>
+            <div className="hero-privacy-note"><span className="hero-online-dot" /> Private workspace <span>·</span> Audio is processed when you choose Process</div>
+          </div>
+          <MeetingHero recording={isRecording} />
+          <div className="hero-date-chip"><Clock3 size={14} /> Your notes, all in one place</div>
+        </section>
         <div className="stat-grid"><StatCard label="MEETINGS" value={dashboard?.totalMeetings ?? 0} helper="In your library" /><StatCard label="RECORDING TIME" value={formatDuration(dashboard?.totalDurationSeconds || 0)} helper="Processed recordings" /><StatCard label="OPEN ACTIONS" value={dashboard?.pendingActionItems ?? 0} helper="Need your attention" /><StatCard label="IN PROGRESS" value={dashboard?.processingMeetings ?? 0} helper="Being analyzed" /></div>
         <div className="workspace-grid">
           <article className="library-card">
@@ -499,7 +511,7 @@ function SettingsView({ token, onBack, onUserUpdate }) {
 
   return (
     <main className="workspace-page min-h-screen">
-      <header className="workspace-header"><button className="back-button" onClick={onBack}><ArrowLeft size={16} /> Workspace</button><div className="brand"><span className="brand-mark"><AudioLines size={21} /></span><span>meetmind</span></div><span /></header>
+      <header className="workspace-header"><button className="back-button" onClick={onBack}><ArrowLeft size={16} /> Workspace</button><Brand /><span /></header>
       <section className="settings-content"><div className="eyebrow"><Settings size={14} /> PREFERENCES</div><h1>Settings</h1><p className="settings-intro">Manage your profile, password, and appearance.</p>{!profile && !error ? <p>Loading settings…</p> : null}{error && <div className="meeting-message error-message">{error}</div>}{message && <div className="meeting-message success-message" role="status">{message}</div>}
         <form className="settings-card" onSubmit={saveProfile}><span className="form-kicker">PROFILE</span><label>Full name<input required maxLength="120" value={profileDraft.fullName} onChange={(event) => setProfileDraft((current) => ({ ...current, fullName: event.target.value }))} /></label><label>Email address<input required type="email" maxLength="190" value={profileDraft.email} onChange={(event) => setProfileDraft((current) => ({ ...current, email: event.target.value }))} /></label><button className="outline-button" disabled={busy || !profile}>Save profile</button></form>
         <form className="settings-card" onSubmit={saveTheme}><span className="form-kicker">APPEARANCE</span><label>Theme<select value={theme} onChange={(event) => setTheme(event.target.value)}><option value="SYSTEM">Use device setting</option><option value="LIGHT">Light</option><option value="DARK">Dark</option></select></label><button className="outline-button" disabled={busy || !profile}>Save appearance</button></form>
@@ -617,7 +629,7 @@ function MeetingDetailView({ meetingId, token, onBack }) {
 
   return (
     <main className="workspace-page min-h-screen">
-      <header className="workspace-header detail-header"><button className="back-button" onClick={onBack}><ArrowLeft size={16} /> All meetings</button><div className="brand"><span className="brand-mark"><AudioLines size={21} /></span><span>meetmind</span></div><div className="detail-exports"><button onClick={() => downloadExport('txt')}><Download size={15} /> TXT</button><button onClick={() => downloadExport('pdf')}><Download size={15} /> PDF</button></div></header>
+      <header className="workspace-header detail-header"><button className="back-button" onClick={onBack}><ArrowLeft size={16} /> All meetings</button><Brand /><div className="detail-exports"><button onClick={() => downloadExport('txt')}><Download size={15} /> TXT</button><button onClick={() => downloadExport('pdf')}><Download size={15} /> PDF</button></div></header>
       <section className="detail-content">
         <div className="detail-title-row"><div><span className="form-kicker">MEETING DETAILS</span><div className="title-edit-row">{editingTitle ? <><input className="title-input" value={titleDraft} maxLength={200} onChange={(event) => setTitleDraft(event.target.value)} /><button className="icon-save" onClick={updateTitle} aria-label="Save title"><Save size={16} /></button></> : <><h1>{meeting.title}</h1><button className="icon-save" onClick={() => setEditingTitle(true)} aria-label="Rename meeting"><Pencil size={15} /></button></>}</div><p>{meeting.originalFilename} · {meeting.createdAt ? new Date(meeting.createdAt).toLocaleString() : ''}</p></div><span className={`status-pill status-${meeting.status.toLowerCase()}`}>{meeting.status.toLowerCase()}</span></div>
         {meeting.processingJob?.status === 'FAILED' && <div className="meeting-message error-message">{meeting.processingJob.errorMessage || 'Processing failed. Check your API keys and try again.'}</div>}
